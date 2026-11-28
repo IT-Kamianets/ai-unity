@@ -113,6 +113,10 @@ test('generated C#: literals are escaped, every change is recorded with Undo', (
 	assert.match(material, /Undo\.RecordObject\(renderer/);
 	assert.doesNotMatch(snippets.materialSet({ path: 'Cube', material: 'Assets/M.mat' }), /CreateAsset/, 'assigning an asset makes no copy');
 	assert.match(snippets.editorUndo(), /Undo\.PerformUndo\(\)/);
+	for (const code of [create, prefab, snippets.objectDelete('A'), material]) {
+		assert.match(code, /Undo\.IncrementCurrentGroup\(\);\nvar undoGroup = UnityEditor\.Undo\.GetCurrentGroup\(\);\nUnityEditor\.Undo\.SetCurrentGroupName\(@"AI: /, 'each change opens its own Undo group');
+		assert.match(code, /CollapseUndoOperations\(undoGroup\);\nUnityEditor\.Undo\.IncrementCurrentGroup\(\);\nreturn /, 'and closes it before returning');
+	}
 	assert.match(snippets.sceneSave(), /EditorSceneManager\.SaveScene\(scene\)/);
 });
 

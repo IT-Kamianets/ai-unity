@@ -10,8 +10,9 @@ The framework documentation is the source of truth for what this package does:
 - Architecture: https://ai.itkamianets.com/docs/architecture
 - Security: https://ai.itkamianets.com/docs/security
 
-Status: 0.1.0. Seven tools drive an open Editor through the Unity CLI (`unity command script eval`);
-tested against a fake CLI, and the C# snippets are checked for structure.
+Status: 0.1.0. Seven tools drive an open Editor through the Unity CLI (`unity command script eval`).
+Verified on 2026-11-29 against a real headless Unity 6000.6.5 Editor (Pipeline package 1.0.1, Unity CLI
+1.0.0-beta.13); unit tests use a fake CLI.
 
 ## Source map
 
@@ -26,6 +27,8 @@ tested against a fake CLI, and the C# snippets are checked for structure.
 - The Unity CLI (`unity`, 1.0 beta) drives an open Editor through the project's `com.unity.pipeline` package.
   `unity command script eval "<C#>" --project-path <p> --format json` runs a statement body and returns its
   value. Every call passes `--caller plugin --skill ai-unity`.
+- Every changing snippet goes through `changing(label, code)`: its own Undo group, so one undo reverts exactly one
+  change (in batch mode, without this, back-to-back evals share one group and undo reverts them all).
 - Snippets have no `using` lines: write `UnityEngine.` / `UnityEditor.` in full. They return a JSON string;
   `{ "error": "..." }` becomes a tool error for the model.
 - Pipeline command names come from the Editor; `unity command --detail full --format json` lists them.
@@ -56,7 +59,8 @@ tested against a fake CLI, and the C# snippets are checked for structure.
 
 ## Next steps
 
-- Run the snippets in a real Unity 6000.6 Editor with the Pipeline package and fix what the compiler reports.
+- Re-check a changed snippet in a real Editor: `unity projects create` a throwaway project, `unity pipeline install`,
+  start `Unity.exe -batchmode -nographics -projectPath <p>` without `-quit`, `unity status --until-ready`, then run the tools.
 - `unity.object.find` by name or component, component add/remove, and reading the selection.
 - Read scenes as `3d-scene-schema` JSON from the 3D engine.
 

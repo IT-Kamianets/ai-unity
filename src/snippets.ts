@@ -47,6 +47,18 @@ System.Func<string, UnityEngine.GameObject> Find = path => {
 
 const body = (code: string) => `${PRELUDE}${code}`.trim();
 
+/**
+ * A snippet that changes the scene: its Undo records go into one named group of their own, so
+ * unity.editor.undo (Ctrl+Z) undoes exactly this change, also when calls arrive back to back.
+ */
+const changing = (label: string, code: string) => {
+	const end = code.lastIndexOf('\nreturn ');
+	if (end < 0) throw new Error('a changing snippet must end with a return');
+	const open = `UnityEditor.Undo.IncrementCurrentGroup();\nvar undoGroup = UnityEditor.Undo.GetCurrentGroup();\nUnityEditor.Undo.SetCurrentGroupName(${cs(label)});\n`;
+	const close = '\nUnityEditor.Undo.CollapseUndoOperations(undoGroup);\nUnityEditor.Undo.IncrementCurrentGroup();';
+	return body(`${open}${code.slice(0, end)}${close}${code.slice(end)}`);
+};
+
 export function sceneRead(options: { maxObjects: number; maxDepth: number; includeInactive: boolean }): string {
 	return body(`
 var sb = new System.Text.StringBuilder();
@@ -89,6 +101,7 @@ export interface CreateInput {
 }
 
 export function objectCreate(input: CreateInput): string {
+	const label = `AI: create ${input.name ?? input.primitive ?? 'object'}`;
 	const make = input.prefab
 		? `var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(${cs(input.prefab)});
 if (asset == null) return Err("No prefab at " + ${cs(input.prefab)});
@@ -96,7 +109,7 @@ go = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(asset, 
 		: input.primitive
 			? `go = UnityEngine.GameObject.CreatePrimitive(UnityEngine.PrimitiveType.${input.primitive});`
 			: `go = new UnityEngine.GameObject(${cs(input.name ?? 'GameObject')});`;
-	return body(`
+	return changing(label, `
 UnityEngine.GameObject go;
 ${make}
 UnityEditor.Undo.RegisterCreatedObjectUndo(go, "AI: create " + go.name);
@@ -127,7 +140,7 @@ export interface TransformInput {
 
 export function objectTransform(input: TransformInput): string {
 	const world = input.space === 'world';
-	return body(`
+	return changing(`AI: transform ${input.path}`, `
 var go = Find(${cs(input.path)});
 if (go == null) return Err("No object at " + ${cs(input.path)});
 UnityEditor.Undo.RecordObject(go.transform, "AI: transform " + go.name);
@@ -140,7 +153,7 @@ return "{\\"path\\":" + Q(PathOf(go.transform)) + ",\\"position\\":" + V(go.tran
 }
 
 export function objectDelete(path: string): string {
-	return body(`
+	return changing(`AI: delete ${path}`, `
 var go = Find(${cs(path)});
 if (go == null) return Err("No object at " + ${cs(path)});
 var name = PathOf(go.transform);
@@ -167,7 +180,7 @@ export interface MaterialInput {
  */
 export function materialSet(input: MaterialInput): string {
 	const recolor = input.color !== undefined || input.texture !== undefined;
-	return body(`
+	return changing(`AI: material ${input.path}`, `
 var go = Find(${cs(input.path)});
 if (go == null) return Err("No object at " + ${cs(input.path)});
 var renderer = go.GetComponent<UnityEngine.Renderer>();
@@ -229,8 +242,8 @@ return "{\\"saved\\":" + Q(scene.path) + "}";
 
 export function editorUndo(): string {
 	return body(`
-var label = UnityEditor.Undo.GetCurrentGroupName();
 UnityEditor.Undo.PerformUndo();
-return "{\\"undone\\":" + Q(label) + "}";
+UnityEditor.Undo.IncrementCurrentGroup();
+return "{\\"undone\\":true}";
 `);
 }
