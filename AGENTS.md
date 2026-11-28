@@ -10,15 +10,33 @@ The framework documentation is the source of truth for what this package does:
 - Architecture: https://ai.itkamianets.com/docs/architecture
 - Security: https://ai.itkamianets.com/docs/security
 
-Status: initialized. `src/index.ts` only exports `packageName`; the planned API is in `README.md`.
+Status: 0.1.0. Seven tools drive an open Editor through the Unity CLI (`unity command script eval`);
+tested against a fake CLI, and the C# snippets are checked for structure.
+
+## Source map
+
+| File | What it holds |
+|---|---|
+| `src/tools.ts` | `unityTools` (the seven tools), `unityStatus`, `unityMcp`, `editorClient`. |
+| `src/snippets.ts` | The C# statement bodies each tool runs; fully qualified names, Undo for every change. |
+| `src/editor.ts` | Running the `unity` CLI and reading its JSON envelope or streamed output; error advice. |
+
+## How it reaches Unity
+
+- The Unity CLI (`unity`, 1.0 beta) drives an open Editor through the project's `com.unity.pipeline` package.
+  `unity command script eval "<C#>" --project-path <p> --format json` runs a statement body and returns its
+  value. Every call passes `--caller plugin --skill ai-unity`.
+- Snippets have no `using` lines: write `UnityEngine.` / `UnityEditor.` in full. They return a JSON string;
+  `{ "error": "..." }` becomes a tool error for the model.
+- Pipeline command names come from the Editor; `unity command --detail full --format json` lists them.
+  `unityMcp()` exposes all of them through `unity mcp`.
 
 ## Stack and commands
 
 - Node.js 24 LTS, TypeScript 7, ESM only, as few runtime dependencies as possible.
 - `npm test` builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/`.
 - CI (`.github/workflows/ci.yml`) runs `npm test` on every push to `master` and on pull requests.
-- Release: set `version` in `package.json`, push an annotated tag `vX.Y.Z`, create a GitHub release with
-  notes. `.github/workflows/publish.yml` publishes to npm with provenance when the `NPM_TOKEN` secret exists.
+- Do not publish, tag or create releases: the owner releases. `ai-core` comes from `github:IT-Kamianets/ai-core`.
 
 ## Framework rules
 
@@ -38,10 +56,9 @@ Status: initialized. `src/index.ts` only exports `packageName`; the planned API 
 
 ## Next steps
 
-- Connect to a running Editor (its MCP server or command line).
-- Read the scene hierarchy.
-- Create and transform objects; materials.
-- Undo, and approval for destructive tools; decide whether a Unity-side package is needed.
+- Run the snippets in a real Unity 6000.6 Editor with the Pipeline package and fix what the compiler reports.
+- `unity.object.find` by name or component, component add/remove, and reading the selection.
+- Read scenes as `3d-scene-schema` JSON from the 3D engine.
 
 ## Writing and commits
 
