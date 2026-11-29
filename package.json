@@ -1,5 +1,5 @@
 {
-  "name": "ai-unity",
+  "name": "@wawjs/ai-unity",
   "version": "0.1.0",
   "description": "Unity Editor tools: inspect scenes, create, move, rotate, scale and delete objects, and set materials.",
   "license": "MIT",
@@ -39,8 +39,7 @@
     "ai-itkp"
   ],
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
@@ -54,6 +53,6 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "ai-core": "github:IT-Kamianets/ai-core"
+    "@wawjs/ai-core": "^0.3.0"
   }
 }

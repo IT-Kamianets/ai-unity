@@ -8,4 +8,4 @@ export { parseCliOutput, parseSnippetResult, defaultRunner, UnityError, type Uni
 export * as snippets from './snippets.js';
 
 /** The npm name of this package. */
-export const packageName = 'ai-unity';
+export const packageName = '@wawjs/ai-unity';

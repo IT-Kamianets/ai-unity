@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createAgent } from 'ai-core';
-import { scriptedProvider, textStep, toolStep } from 'ai-core/testing';
+import { createAgent } from '@wawjs/ai-core';
+import { scriptedProvider, textStep, toolStep } from '@wawjs/ai-core/testing';
 import { unityTools, unityStatus, parseCliOutput, parseSnippetResult, snippets, packageName } from '../dist/index.js';
 
 /** A fake `unity` CLI: records calls and answers each with the next scripted result. */
@@ -23,7 +23,7 @@ const tools = (answers) => {
 };
 const ctx = { sessionId: 's', callId: 'c', signal: new AbortController().signal, cwd: '.' };
 
-test('the entry point exports the package name', () => assert.equal(packageName, 'ai-unity'));
+test('the entry point exports the package name', () => assert.equal(packageName, '@wawjs/ai-unity'));
 
 test('the tools and their access levels', () => {
 	const { list } = tools([]);

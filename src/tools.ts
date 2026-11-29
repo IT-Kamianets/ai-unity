@@ -1,4 +1,4 @@
-import { defineTool, mcpTools, type JsonSchema, type McpServerOptions, type McpToolset, type Tool, type ToolOutput } from 'ai-core';
+import { defineTool, mcpTools, type JsonSchema, type McpServerOptions, type McpToolset, type Tool, type ToolOutput } from '@wawjs/ai-core';
 import { defaultRunner, parseCliOutput, parseSnippetResult, UnityError, type UnityRunner } from './editor.js';
 import * as snippets from './snippets.js';
 

@@ -26,17 +26,17 @@ unity status --project-path C:/Projects/MyGame              # state "ready"
 ## Install
 
 ```bash
-npm install github:IT-Kamianets/ai-unity
+npm install @wawjs/ai-unity
 ```
 
-Node.js 24, [`ai-core`](https://github.com/IT-Kamianets/ai-core), the Unity CLI, and a Unity 6000.6 Editor
+Node.js 24, [`@wawjs/ai-core`](https://github.com/IT-Kamianets/ai-core), the Unity CLI, and a Unity 6000.6 Editor
 with the project open.
 
 ## Use it
 
 ```ts
-import { createAgent } from 'ai-core';
-import { unityTools, unityStatus } from 'ai-unity';
+import { createAgent } from '@wawjs/ai-core';
+import { unityTools, unityStatus } from '@wawjs/ai-unity';
 
 const project = 'C:/Projects/MyGame';
 console.log((await unityStatus({ project })).message);
