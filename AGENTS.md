@@ -39,7 +39,7 @@ Verified on 2026-11-29 against a real headless Unity 6000.6.5 Editor (Pipeline p
 - Node.js 24 LTS, TypeScript 7, ESM only, as few runtime dependencies as possible.
 - `npm test` builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/`.
 - CI (`.github/workflows/ci.yml`) runs `npm test` on every push to `master` and on pull requests.
-- Do not publish, tag or create releases: the owner releases. `ai-core` comes from `github:IT-Kamianets/ai-core`.
+- Published to npm as `@wawjs/ai-unity` when the owner asks for a release; no tags or GitHub releases. `ai-core` comes from npm (`^0.3.0 || ^0.4.0`).
 
 ## Framework rules
 

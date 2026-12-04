@@ -1,6 +1,6 @@
 {
   "name": "@wawjs/ai-unity",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unity Editor tools: inspect scenes, create, move, rotate, scale and delete objects, and set materials.",
   "license": "MIT",
   "type": "module",
@@ -53,6 +53,6 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@wawjs/ai-core": "^0.3.0"
+    "@wawjs/ai-core": "^0.3.0 || ^0.4.0"
   }
 }
