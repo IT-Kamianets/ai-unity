@@ -4,9 +4,9 @@ Unity Editor tools for agents of the [IT Kamianets AI Framework](https://ai.itka
 read the open scene, create, move, rotate, scale and delete objects, set materials, save and undo.
 Layer **Integrations**.
 
-> Status: **0.1.0**. Every tool was run against a real headless Unity 6000.6.5 Editor with the Pipeline
+> Status: **0.1.1**, on npm as `@wawjs/ai-unity`. Every tool was run against a real headless Unity 6000.6.5 Editor with the Pipeline
 > package 1.0.1 (create, parent, local and world transforms, material copies, delete, step-by-step undo);
-> unit tests run against a fake CLI. Not published to npm.
+> unit tests run against a fake CLI.
 
 ## How it talks to Unity
 

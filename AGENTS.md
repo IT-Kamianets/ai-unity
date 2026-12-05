@@ -10,7 +10,7 @@ The framework documentation is the source of truth for what this package does:
 - Architecture: https://ai.itkamianets.com/docs/architecture
 - Security: https://ai.itkamianets.com/docs/security
 
-Status: 0.1.0. Seven tools drive an open Editor through the Unity CLI (`unity command script eval`).
+Status: 0.1.1 (on npm as `@wawjs/ai-unity`). Seven tools drive an open Editor through the Unity CLI (`unity command script eval`).
 Verified on 2026-11-29 against a real headless Unity 6000.6.5 Editor (Pipeline package 1.0.1, Unity CLI
 1.0.0-beta.13); unit tests use a fake CLI.
 
