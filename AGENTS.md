@@ -38,8 +38,8 @@ Verified on 2026-11-29 against a real headless Unity 6000.6.5 Editor (Pipeline p
 
 - Node.js 24 LTS, TypeScript 7, ESM only, as few runtime dependencies as possible.
 - `npm test` builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/`.
-- CI (`.github/workflows/ci.yml`) runs `npm test` on every push to `master` and on pull requests.
-- Published to npm as `@wawjs/ai-unity` when the owner asks for a release; no tags or GitHub releases. `ai-core` comes from npm (`^0.3.0 || ^0.4.0`).
+- CI (`.github/workflows/ci.yml`) runs `npm test` on every push to `master` and on pull requests, plus the changeset check, a release dry run and the pkg.pr.new preview.
+- Published to npm as `@wawjs/ai-unity` only from pull requests (Changesets, trusted publishing); see "Pull requests and releases". `ai-core` comes from npm (`^0.3.0 || ^0.4.0`).
 
 ## Framework rules
 
@@ -63,6 +63,31 @@ Verified on 2026-11-29 against a real headless Unity 6000.6.5 Editor (Pipeline p
   start `Unity.exe -batchmode -nographics -projectPath <p>` without `-quit`, `unity status --until-ready`, then run the tools.
 - `unity.object.find` by name or component, component add/remove, and reading the selection.
 - Read scenes as `3d-scene-schema` JSON from the 3D engine.
+
+## Pull requests and releases (agents open them)
+
+Follow `CONTRIBUTING.md`. The owner reviews and merges; agents never merge a pull request, never merge the release
+pull request and never tag, publish or create a GitHub release by hand.
+
+1. `git switch master && git pull`, then `git switch -c <type>/<topic>` (`fix/`, `feat/`, `docs/`, `chore/`).
+2. Make the change with its tests and docs; run `npm test`.
+3. Write the changeset by hand as `.changeset/<topic>.md` (`'@wawjs/ai-unity': patch|minor` and one or two sentences
+   for app developers). `src/`, `package.json`, `README.md`, `AI.md`, `BREAKING.md` and `LICENSE` ship; a change to
+   them needs a changeset, or an empty one (`npx changeset --empty`) when it ships nothing. CI, tests and
+   repository docs need none. Keep `README.md`, `AI.md` and `BREAKING.md` in step with the code.
+4. Commit in conventional style with a plain message, push the branch, and open the pull request with
+   `gh pr create --base master` and a body that follows `.github/PULL_REQUEST_TEMPLATE.md`; request a Copilot review.
+5. Watch CI and fix failures on the branch. The Changeset job fails when shipped files changed without a
+   changeset; the Preview job publishes a pkg.pr.new build (never commit its URL).
+6. After the owner merges, the Release workflow opens or updates "chore(release): publish". Check its version bump
+   and `CHANGELOG.md` entry and tell the owner; merging it releases.
+
+How a release works: `.github/workflows/release.yml` runs `changesets/action` with `scripts/release.mjs` as the
+publish script. It builds, publishes `./` when the version is not on npm yet with `npm publish --provenance`
+(trusted publishing over OIDC, no npm token in the repository), creates the tag `@wawjs/ai-unity@<version>` and
+writes it to `CHANGESETS_OUTPUT`; the action pushes the tag and creates the GitHub release from `CHANGELOG.md`.
+`npm run release:dry-run` shows what would be published. The package's trusted publisher on npmjs.com is
+`IT-Kamianets/ai-unity` with `release.yml`.
 
 ## Writing and commits
 
