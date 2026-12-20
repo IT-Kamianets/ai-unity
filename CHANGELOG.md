@@ -1,5 +1,11 @@
 # @wawjs/ai-unity
 
+## 0.1.3
+
+### Patch Changes
+
+- [#3](https://github.com/IT-Kamianets/ai-unity/pull/3) [`3212151`](https://github.com/IT-Kamianets/ai-unity/commit/32121511b0f80076d59143d5e418c029543f835e) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - Dependencies are pinned to exact versions (the versions this release was tested with), so every install of a given version gets the same tree.
+
 ## 0.1.2
 
 ### Patch Changes
