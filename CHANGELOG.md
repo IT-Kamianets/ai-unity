@@ -1,5 +1,11 @@
 # @wawjs/ai-unity
 
+## 0.1.4
+
+### Patch Changes
+
+- [#6](https://github.com/IT-Kamianets/ai-unity/pull/6) [`b2e7424`](https://github.com/IT-Kamianets/ai-unity/commit/b2e74244090904b661a217d4952095cb927f19c0) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - Uses `@wawjs/ai-core` 0.5.0, so an agent installs one copy of ai-core and tools get the turn's approver (`context.approve`).
+
 ## 0.1.3
 
 ### Patch Changes
